@@ -1,0 +1,26 @@
+[Unit]
+Description=AstraTrader 24/7 Autonomous Trading Daemon
+After=network.target network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Change 'ubuntu' to your server username (e.g. jaakko or ubuntu)
+User=ubuntu
+WorkingDirectory=/home/ubuntu/AstraTrader
+ExecStart=/home/ubuntu/AstraTrader/venv/bin/python -m core.daemon
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+# Ensure Python outputs stdout immediately without buffering
+Environment=PYTHONUNBUFFERED=1
+EnvironmentFile=/home/ubuntu/AstraTrader/config/.env
+
+# Security Sandbox
+ProtectSystem=full
+ProtectHome=read-only
+ReadWritePaths=/home/ubuntu/AstraTrader/data
+
+[Install]
+WantedBy=multi-user.target
