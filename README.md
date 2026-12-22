@@ -1,6 +1,6 @@
 # AstraTrader (Real-Time 24/7 Agentic Trading Daemon)
 
-An autonomous, production-ready trading system engineered for dedicated server deployment (Linux VPS, dedicated Linux VPS, [redacted], or local workstation). Inspired by prop-style agentic setups, AstraTrader continuously monitors live 1-minute order flow and microstructure for **Bitcoin (`BTC-USD`)** and **Gold (`XAU-USD`)**.
+An autonomous trading daemon engineered for a dedicated Linux VPS or local workstation. Monitors live 1-minute order flow and microstructure for **Bitcoin (`BTC-USD`)** and **Gold (`XAU-USD`)**.
 
 ```mermaid
 flowchart TD
